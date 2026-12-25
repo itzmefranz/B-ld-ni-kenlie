@@ -1,39 +1,34 @@
 import { Calendar } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { coverUrl, displayTitle, getCoverFileName, type Manga } from '../api';
+import type { Manga } from '../api';
 
 interface Props {
   manga: Manga;
 }
 
 export default function MangaCard({ manga }: Props) {
-  const attrs = manga.attributes;
-  const cover = coverUrl(manga.id, getCoverFileName(manga));
-  const title = displayTitle(attrs);
-
   return (
-    <Link className="manga-card" to={`/title/${manga.id}`}>
+    <Link className="manga-card" to={`/title/${encodeURIComponent(manga.id)}`}>
       <div className="poster">
-        {cover ? (
-          <img src={cover} alt={`${title} cover`} loading="lazy" />
+        {manga.coverUrl ? (
+          <img src={manga.coverUrl} alt={`${manga.title} cover`} loading="lazy" />
         ) : (
-          <div className="poster-fallback">{title}</div>
+          <div className="poster-fallback">{manga.title}</div>
         )}
-        <span className={`status-pill status-${attrs.status || 'unknown'}`}>
-          {attrs.status || 'unknown'}
-        </span>
+        <span className={`status-pill status-${manga.status}`}>{manga.status}</span>
         <div className="poster-shade" />
       </div>
       <div className="card-info">
-        <h3 title={title}>{title}</h3>
+        <h3 title={manga.title}>{manga.title}</h3>
         <div className="card-meta">
-          {attrs.year && (
-            <span>
-              <Calendar size={12} /> {attrs.year}
+          {manga.latestChapter ? (
+            <span className="latest-badge">
+              <Calendar size={12} /> {manga.latestChapter}
             </span>
+          ) : (
+            manga.genres.slice(0, 2).map((g) => <span key={g}>{g}</span>)
           )}
-          {attrs.originalLanguage && <span>{attrs.originalLanguage.toUpperCase()}</span>}
-          {attrs.publicationDemographic && <span className="capitalize">{attrs.publicationDemographic}</span>}
+          {manga.chapterCount > 0 && <span>{manga.chapterCount} ch</span>}
         </div>
       </div>
     </Link>

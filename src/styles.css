@@ -377,6 +377,32 @@ select {
   font-size: 0.85rem;
 }
 
+.section-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.refresh-btn {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.82rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+.latest-badge {
+  color: var(--accent);
+  font-weight: 600;
+}
+
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -501,6 +527,9 @@ select {
 }
 
 .clear-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   height: 40px;
   padding: 0 0.9rem;
   border-radius: 10px;
@@ -794,6 +823,16 @@ select {
 
 .chapters-section {
   margin-top: 3rem;
+}
+
+.chapter-notice {
+  padding: 0.65rem 0.9rem;
+  margin-bottom: 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  background: rgba(251, 191, 36, 0.1);
+  color: var(--amber);
+  font-size: 0.85rem;
 }
 
 .chapter-grid {

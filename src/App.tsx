@@ -1,5 +1,5 @@
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
-import { BookOpen, Github } from 'lucide-react';
+import { BookOpen, Globe } from 'lucide-react';
 import { useEffect } from 'react';
 import Home from './pages/Home';
 import TitlePage from './pages/TitlePage';
@@ -39,11 +39,11 @@ export default function App() {
           </nav>
           <a
             className="nav-source"
-            href="https://mangadex.org"
+            href="https://mangakatana.com"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Github size={15} /> Powered by MangaDex
+            <Globe size={15} /> Free Manga · MangaKatana
           </a>
         </div>
       </header>
@@ -56,7 +56,7 @@ export default function App() {
 
       <footer className="footer container">
         <span>MangaVerse · Browse thousands of titles</span>
-        <span>Content provided by MangaDex</span>
+        <span>Free English manga via MangaKatana</span>
       </footer>
     </div>
   );
